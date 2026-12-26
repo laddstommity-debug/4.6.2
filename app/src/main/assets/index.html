@@ -1,0 +1,461 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#102b37"><title>Slapshot Pines | Pond Hockey</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="v4.css"><link rel="stylesheet" href="v42.css"><link rel="stylesheet" href="v43.css"><link rel="stylesheet" href="v44.css"></head><body class="state-main-menu"><div id="splash"><img src="slapshot.png" alt="Slapshot Pines"><b>WHO SHOT FIRST GAMES</b><progress aria-label="Loading rink"></progress></div><main><section class="arena"><div class="stage"><canvas id="game" width="720" height="416" aria-label="Isometric pond hockey game"></canvas><button hidden id="skipGoal">SKIP ▸▸</button>
+
+<div id="matchRibbon" hidden></div>
+<!-- Top Floating Gameplay HUD -->
+<div id="topHud" class="top-hud">
+  <button id="settingsBtn" class="hud-icon" aria-label="Settings">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19.4 13a7.9 7.9 0 0 0 0-2l2-1.5-2-3.4-2.4.9a7.6 7.6 0 0 0-1.7-1L15 3.5h-6l-.3 2.5a7.6 7.6 0 0 0-1.7 1l-2.4-.9-2 3.4 2 1.5a7.9 7.9 0 0 0 0 2l-2 1.5 2 3.4 2.4-.9c.5.4 1.1.7 1.7 1l.3 2.5h6l.3-2.5c.6-.3 1.2-.6 1.7-1l2.4.9 2-3.4-2-1.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="scoreboard" aria-live="polite">
+    <div class="score-row">
+      <span class="team home"><i></i><span>PINES</span><b id="home">0</b></span>
+      <span class="score-gap"></span>
+      <span class="team away"><b id="away">0</b><span>FOXES</span><i></i></span>
+    </div>
+    <strong id="clock" class="score-clock">2:00</strong>
+  </div>
+  <button id="pauseBtn" class="hud-icon" aria-label="Pause match">
+    <svg id="pauseIcon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>
+  </button>
+</div>
+
+<div id="drillStrip" hidden><b id="drillTitle"></b><span id="drillDots"></span><span id="drillTime"></span><strong id="drillCount"></strong></div>
+<div class="overlay hidden" id="school" role="dialog" aria-labelledby="schoolTitle">
+ <div class="modal schoolPanel">
+  <header><h2 id="schoolTitle"></h2><button id="schoolBack">Main menu</button></header>
+  <p id="schoolNote"></p>
+  <div id="schoolResult" hidden><strong id="medal"></strong><button id="tryAgain">Try again</button></div>
+  <div id="drills"></div>
+ </div>
+</div>
+<div id="welcome" class="overlay hidden" role="dialog" aria-labelledby="firstTitle">
+<div class="modal"><h2 id="firstTitle">Your first face-off</h2>
+<div class="lesson"><b>Face-off</b>Tap Pass as the referee drops the puck.</div>
+<div class="lesson"><b>Attack</b>Drag the stick to skate. Hold Shoot for power and release to fire.</div>
+<div class="lesson"><b>Defend</b>Tap Bash to challenge. Tap Switch to change skater.</div>
+<div class="menu-grid"><button class="menu-btn" id="skipWelcome">Main menu</button><button class="menu-btn primary-action" id="learn">Try training</button></div>
+</div></div>
+<!-- MAIN_MENU Overlay (over live animated winter diorama) -->
+<div id="mainMenuOverlay" class="overlay menu-backdrop">
+  <div class="main-menu-card">
+<div class="startPanel">
+<h1><img src="slapshot.png" alt="Slapshot Pines. A Pucklets game" width="990" height="785"></h1>
+<button id="menuPlayBtn" class="menu-btn primary-action">Play Match</button>
+</div><div class="modePanel"><button class="menu-btn" id="seasonBtn">Frozen League</button>
+<button id="menuCupBtn" class="menu-btn">Frozen Cup</button>
+<button id="squadBtn" class="menu-btn">Squads</button>
+<button class="menu-btn" id="lockerBtn">Locker</button>
+<button class="menu-btn" id="careerBtn">Career</button>
+<button class="menu-btn" id="schoolBtn">Training</button>
+<button id="menuSettingsBtn" class="menu-btn">Settings</button>
+<button id="menuHowToBtn" class="menu-btn">How to Play</button>
+<button id="menuDiffBtn" class="menu-btn">Difficulty <span id="menuDiffLabel">Normal</span></button>
+<button id="menuExitBtn" class="menu-btn exit-tone">Exit Game</button></div>
+  </div>
+</div>
+
+<div class="overlay hidden" id="squadOverlay" role="dialog" aria-modal="true" aria-labelledby="squadHeading">
+ <div class="modal squadPanel">
+  <header><h2 id="squadHeading">Squads</h2><select id="squadTeam" aria-label="Club"></select><button id="squadBack">Done</button></header>
+  <div class="squadBody">
+   <div class="playerPod"><canvas id="playerModel" width="300" height="220"></canvas><strong id="squadName"></strong><small id="squadRole"></small><div id="playerSkills"></div></div>
+   <div class="playerSheet"><div class="statLabels"><b>Pos</b><span>Player</span><i>GP</i><i>G</i><i>A</i><i>Pts/SV</i></div><div id="playerRows"></div></div>
+  </div>
+  <footer><small id="squadTip"></small><button id="assign0">Centre</button><button id="assign1">Wing</button></footer>
+ </div>
+</div>
+<div class="overlay hidden" id="lockerOverlay" role="dialog" aria-modal="true" aria-labelledby="gearTitle">
+ <div class="modal gearPanel">
+  <header><h2 id="gearTitle">Locker Room</h2><nav id="gearTabs"></nav></header>
+  <div class="gearMiddle"><div class="gearPod"><canvas id="gearModel" width="300" height="220" aria-label="Rotating equipment preview"></canvas></div><div id="gearList"></div></div>
+  <footer><button id="gearBack">Done</button><span id="gearHint"></span><button id="equip">Equip</button></footer>
+ </div>
+</div>
+<div class="overlay hidden" id="seasonOverlay" role="dialog" aria-modal="true" aria-labelledby="seasonTitle">
+ <div class="modal seasonPanel">
+  <header><h2 id="seasonTitle">Frozen League</h2><span id="seasonInfo"></span></header>
+  <div id="saveWarning" hidden>Storage unavailable. Progress may be lost on exit.</div>
+  <div id="seasonBody"></div>
+  <footer>
+   <button id="seasonBack">Main menu</button>
+   <select id="seasonLevel" aria-label="Season difficulty"><option value="0">Casual</option><option value="1">Normal</option><option value="2">Competitive</option><option value="3">Expert</option></select>
+   <nav id="seasonNav">
+    <button id="seasonTable" data-tab="table">Table</button>
+    <button id="seasonGames" data-tab="fixtures">Fixtures</button>
+    <button id="seasonAwards" data-tab="awards">Awards</button>
+    <button id="replaceSeason">New season</button>
+   </nav>
+   <button id="seasonAction">Start season</button>
+  </footer>
+ </div>
+</div>
+<div id="cupOverlay" class="overlay hidden" role="dialog" aria-labelledby="cupTitle" aria-modal="true">
+ <div class="modal cupPanel">
+  <header><h2 id="cupTitle">Frozen Cup</h2><span id="cupInfo"></span></header>
+  <div id="cupBody"></div>
+  <footer><button class="menu-btn" id="cupBack">Back</button>
+  <select id="cupLevel" aria-label="Cup difficulty"><option value="0">Casual</option><option value="1">Normal</option><option value="2">Competitive</option><option value="3">Expert</option></select>
+  <button class="menu-btn" id="newDraw">New cup</button>
+  <button class="menu-btn primary-action" id="cupAction">Draw fixtures</button></footer>
+ </div>
+</div>
+<!-- MATCH_SETUP Overlay -->
+<div id="matchSetupOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="setupTitle">
+  <div class="modal league">
+    <div class="leagueHead"><h2 id="setupTitle">Choose teams</h2><select id="sky" aria-label="Weather"><option value="dynamic">Dynamic snow</option><option value="clear">Clear</option><option value="light">Light snow</option><option value="heavy">Heavy snow</option></select><select id="venue" aria-label="Match venue"><option value="home">Home</option><option value="away">Away</option><option value="random">Random rink</option></select><button id="shuffle">Random rival ↻</button></div>
+    <div class="clubs"><section id="club0"></section><section id="club1"></section></div>
+    <div class="settings-actions">
+      <select id="sun" aria-label="Lighting"><option value="venue">Rink lighting</option><option value="day">Daylight</option><option value="dusk">Sunset</option><option value="night">Night</option></select>
+      <select id="setupDifficulty" aria-label="Opponent difficulty">
+        <option value="0">Casual</option>
+        <option value="1" selected>Normal</option>
+        <option value="2">Competitive</option>
+        <option value="3">Expert</option>
+      </select>
+      <button id="setupBackBtn" class="setting-btn secondary-action">Back</button>
+      <button id="setupStartBtn" class="setting-btn primary-action">Start Match</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAUSED Overlay -->
+<div id="pauseOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+  <div class="modal compact-card">
+    <h2 id="pauseTitle">Match Paused</h2>
+    <div class="stack-buttons">
+      <button id="pauseResumeBtn" class="menu-btn primary-action">Resume</button>
+      <div class="menu-grid"><button id="lineBtn" class="menu-btn">Line change</button><button id="pauseRestartBtn" class="menu-btn">Restart Match</button></div>
+      <div class="menu-grid">
+        <button id="pauseSettingsBtn" class="menu-btn">Settings</button>
+        <button id="pauseHowToBtn" class="menu-btn">How to Play</button>
+        <button id="pauseMainMenuBtn" class="menu-btn">Main Menu</button>
+        <button id="pauseExitBtn" class="menu-btn exit-tone">Exit Game</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SETTINGS Overlay -->
+<div id="settingsOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="modal settings-card">
+    <h2 id="settingsTitle">Settings</h2>    <div class="setting-row">
+      <label for="sfxVolumeSlider">SFX Volume <span id="sfxVolumeVal" class="val-readout">75%</span></label>
+      <input id="sfxVolumeSlider" class="setting-slider" type="range" min="0" max="100" step="5" value="75" aria-label="Sound effects volume">
+    </div>
+    <div class="setting-row">
+      <label for="musicSlider">Menu music <span id="musicVal" class="val-readout">75%</span></label>
+      <input id="musicSlider" class="setting-slider" type="range" min="0" max="100" step="5" value="75" aria-label="Music volume">
+    </div>
+    <div class="setting-row">
+      <label for="airSlider">Wind &amp; crowd <span id="airVal" class="val-readout">75%</span></label>
+      <input id="airSlider" class="setting-slider" type="range" min="0" max="100" step="5" value="75" aria-label="Ambience volume">
+    </div>
+    <div class="setting-row">
+      <span>Camera</span>
+      <button id="camToggle" class="setting-btn">Close up</button>
+    </div>
+    <div class="setting-row">
+      <label for="switchModeSelect">Player Switching</label>
+      <select id="switchModeSelect" aria-label="Player switching mode">
+        <option value="auto" selected>Automatic</option>
+        <option value="semi">Semi-Auto</option>
+        <option value="manual">Manual</option>
+      </select>
+    </div>
+    <div class="setting-row">
+      <span>Camera Shake</span>
+      <button id="shakeToggle" class="setting-btn active">On</button>
+    </div>
+    <div class="setting-row">
+      <span>Haptics</span>
+      <button id="hapticsToggle" class="setting-btn active">On</button>
+    </div>
+    <div class="setting-row">
+      <label for="settingsDifficulty">Difficulty</label>
+      <select id="settingsDifficulty" aria-label="Opponent difficulty">
+        <option value="0">Casual</option>
+        <option value="1" selected>Normal</option>
+        <option value="2">Competitive</option>
+        <option value="3">Expert</option>
+      </select>
+    </div>
+    <div class="setting-row"><label for="strength">Vibration strength <span id="strengthValue"></span></label><input class="setting-slider" id="strength" type="range" min="10" max="100" step="5"></div>
+    <div class="setting-section-title">Accessibility</div>
+    <div class="setting-row"><span>High contrast markers</span><button id="contrastToggle" class="setting-btn">Off</button></div>
+    <small>Double pointer for your skater. Blue ring for your puck, orange diamond for theirs.</small>
+    <div class="setting-row"><span>Reduce motion</span><button id="motionToggle" class="setting-btn">Off</button></div>
+    <small>Pauses menu movement and turns off camera shake and replay zoom.</small>
+    <div class="setting-row"><span>Reduce flashes</span><button id="flashesToggle" class="setting-btn">Off</button></div>
+    <p id="saveWarning" role="alert" hidden>Settings could not be saved on this device.</p>
+    <div class="setting-section-title">Passing &amp; Combinations</div>
+    <div class="setting-row">
+      <label for="passAssistSelect">Pass Assistance</label>
+      <select id="passAssistSelect" aria-label="Passing assistance level">
+        <option value="assisted" selected>Assisted</option>
+        <option value="semi">Semi-Assisted</option>
+        <option value="manual">Manual</option>
+      </select>
+    </div>
+    <div class="setting-row">
+      <span>Bank Pass Assist</span>
+      <button id="bankPassToggle" class="setting-btn active">On</button>
+    </div>
+    <div class="setting-row">
+      <span>Passing Guide Line</span>
+      <button id="passGuideToggle" class="setting-btn">Off</button>
+    </div>
+    <div class="setting-section-title">Joystick &amp; Movement</div>
+    <div class="setting-row">
+      <label for="joyModeSelect">Joystick Mode</label>
+      <select id="joyModeSelect" aria-label="Joystick mode">
+        <option value="hybrid" selected>Hybrid</option>
+        <option value="floating">Floating</option>
+        <option value="fixed">Fixed</option>
+      </select>
+    </div>
+    <div class="setting-row">
+      <label for="joySizeSlider">Joystick Size <span id="joySizeVal" class="val-readout">100%</span></label>
+      <input id="joySizeSlider" class="setting-slider" type="range" min="75" max="175" step="5" value="100" aria-label="Joystick size">
+    </div>
+    <div class="setting-row">
+      <label for="joySensitivitySlider">Sensitivity <span id="joySensitivityVal" class="val-readout">100%</span></label>
+      <input id="joySensitivitySlider" class="setting-slider" type="range" min="50" max="150" step="5" value="100" aria-label="Joystick sensitivity">
+    </div>
+    <div class="setting-row">
+      <label for="joyDeadZoneSlider">Dead Zone <span id="joyDeadZoneVal" class="val-readout">4%</span></label>
+      <input id="joyDeadZoneSlider" class="setting-slider" type="range" min="0" max="20" step="1" value="4" aria-label="Joystick dead zone">
+    </div>
+    <div class="setting-row">
+      <label for="joyActivationSlider">Activation Area <span id="joyActivationVal" class="val-readout">180%</span></label>
+      <input id="joyActivationSlider" class="setting-slider" type="range" min="100" max="250" step="10" value="180" aria-label="Joystick touch activation area">
+    </div>
+    <div class="setting-row">
+      <label for="joyOpacitySlider">Stick Opacity <span id="joyOpacityVal" class="val-readout">94%</span></label>
+      <input id="joyOpacitySlider" class="setting-slider" type="range" min="35" max="100" step="5" value="94" aria-label="Joystick transparency">
+    </div>
+    <div class="joy-preview-wrap">
+      <div class="joy-preview-header">
+        <span>Joystick preview</span>
+        <span id="joyPreviewReadout" class="val-readout">Speed 0%</span>
+      </div>
+      <div id="joyPreviewPad" class="joy-preview-pad" aria-label="Interactive joystick preview pad">
+        <div id="joyPreviewActRing" class="joy-preview-act" aria-hidden="true"></div>
+        <div id="joyPreviewBase" class="joy-preview-base" aria-hidden="true">
+          <div id="joyPreviewDeadRing" class="joy-preview-dead" aria-hidden="true"></div>
+          <div id="joyPreviewKnob" class="joy-preview-knob" aria-hidden="true"></div>
+        </div>
+        <span id="joyPreviewHint" class="joy-preview-hint">Drag here to try your settings</span>
+      </div>
+    </div>
+    <div class="setting-row">
+      <span>Movement Defaults</span>
+      <button id="resetJoystickBtn" class="setting-btn secondary-action">Reset Movement</button>
+    </div>
+    <div class="setting-section-title">Touch Buttons &amp; Layout</div>
+    <div class="setting-row">
+      <label for="ctrlPresetSelect">Preset</label>
+      <select id="ctrlPresetSelect" aria-label="Control layout preset">
+        <option value="default" selected>Default</option>
+        <option value="compact">Compact</option>
+        <option value="large">Large</option>
+        <option value="edge">Edge</option>
+      </select>
+    </div>
+    <div class="setting-row">
+      <span>Left-Handed</span>
+      <button id="leftHandedToggle" class="setting-btn">Off</button>
+    </div>
+    <div class="setting-row">
+      <label for="ctrlScaleSlider">Button Size <span id="ctrlScaleVal" class="val-readout">100%</span></label>
+      <input id="ctrlScaleSlider" class="setting-slider" type="range" min="75" max="130" step="5" value="100" aria-label="Control button size">
+    </div>
+    <div class="setting-row">
+      <label for="ctrlOpacitySlider">Button Opacity <span id="ctrlOpacityVal" class="val-readout">94%</span></label>
+      <input id="ctrlOpacitySlider" class="setting-slider" type="range" min="45" max="100" step="5" value="94" aria-label="Control button transparency">
+    </div>
+    <div class="setting-row">
+      <label for="ctrlOffsetXSlider">Horizontal <span id="ctrlOffsetXVal" class="val-readout">0</span></label>
+      <input id="ctrlOffsetXSlider" class="setting-slider" type="range" min="-40" max="40" step="4" value="0" aria-label="Control horizontal offset">
+    </div>
+    <div class="setting-row">
+      <label for="ctrlOffsetYSlider">Vertical <span id="ctrlOffsetYVal" class="val-readout">0</span></label>
+      <input id="ctrlOffsetYSlider" class="setting-slider" type="range" min="-40" max="40" step="4" value="0" aria-label="Control vertical offset">
+    </div>
+    <button id="editPad" class="setting-btn">Move and resize individual buttons</button>
+    <small>Choosing a preset replaces your custom layout.</small>
+    <details id="privacy"><summary>Privacy policy and local saves</summary>
+    <p>Slapshot Pines Next · 4.6.0-next · Who Shot First Games</p>
+<p><b>Slapshot Pines works offline.</b> You can play without an account. The game sends no personal information or gameplay records to us or to third parties. We do not sell player information.</p>
+<p>Who Shot First Games publishes Slapshot Pines and is responsible for any personal information you send us when you ask for help.</p>
+<h3>What the game saves</h3>
+<p>The game stores your controls, sound and accessibility settings, difficulty, favourite team, squad choices and kit on your device. It also saves competition progress, career statistics, training results and rewards so you can pick up where you left off.</p>
+<p>The game uses Android’s app storage and blocks network requests. It has no advertising, analytics, in-app purchases or cloud saves. It does not ask for your name, age or email address.</p>
+<h3>How to delete your saves</h3>
+<p>Local records stay on the device until replaced or deleted. To remove them, open <b>Android Settings → Apps → Slapshot Pines → Storage → Clear storage</b>. On some phones the option is called <b>Clear data</b>. Uninstalling the game also removes its local saves.</p>
+<p><b>This deletes your progress.</b> We cannot access your saves or recover them for you.</p>
+<h3>Phone permissions</h3>
+<p>The game uses vibration for optional feedback. You can switch it off in the game’s Settings. The app does not request access to the internet, camera, microphone, contacts or location.</p>
+<h3>Android and Google Play</h3>
+<p>Android and Google Play may handle downloads, installations and diagnostics separately, depending on your settings. See Google’s privacy policy (https://policies.google.com/privacy) for details.</p>
+<h3>If you email us</h3>
+<p>For help or privacy questions, email <b>whoshotfirstgames@gmail.com</b>. Please leave out passwords, payment details and anything private that we do not need to resolve your enquiry.</p>
+<p>We use your email address, display name and anything you choose to send, such as a screenshot, to respond and investigate the issue. We rely on our legitimate interest in supporting players. Where the law requires us to respond to a privacy request, we do so to meet that obligation.</p>
+<p>Our email provider processes messages to deliver and store them. We limit access to those handling your request. We delete correspondence when it is no longer needed to resolve your enquiry and any follow-up, unless the law requires us to keep it longer.</p>
+<h3>Your rights</h3>
+<p>You can email us to ask for a copy of your personal information, request a correction or deletion, ask us to restrict its use or object to processing based on legitimate interests. These rights depend on your circumstances. You can also complain to the UK Information Commissioner’s Office (https://ico.org.uk/make-a-complaint/).</p>
+<h3>Changes to this policy</h3>
+<p>If we change how the game handles information, we will update this policy and the date above.</p>
+</details>
+    <div class="settings-actions">
+      <button id="resetControlsBtn" class="setting-btn secondary-action">Reset Layout</button>
+      <button id="settingsBackBtn" class="setting-btn primary-action">Back</button>
+    </div>
+  </div>
+</div>
+
+<div id="editBox" role="dialog" aria-label="Edit touch controls" aria-modal="true" hidden>
+ <div class="padBar"><button id="cancelPad">Cancel</button><button id="defaultPad">Reset</button><label for="sizePad" id="sizeLabel">Size</label><input type="range" step="5" min="75" max="130" id="sizePad"><button id="keepPad">Save</button></div>
+ <p id="padStatus"></p>
+ <button class="padItem" id="edit0">Shoot<br>Bash</button>
+ <button class="padItem" id="edit1">Pass<br>Switch</button>
+ <button class="padItem" id="edit2">Sprint</button>
+</div>
+<!-- HOW_TO_PLAY Overlay -->
+<div id="howToOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="howToTitle">
+  <div class="modal howto-card">
+    <h2 id="howToTitle">How to Play</h2>
+    <ul class="howto-list">
+<li><strong>Face-off</strong>Tap <b>Pass</b> as the referee drops the puck.</li>
+<li><strong>Skate</strong>Drag the stick to steer. Hold <b>Sprint</b> to speed up. Release to rest.</li>
+<li><strong>Shoot</strong>Tap <b>Shoot</b> or hold and release for a slap shot.</li>
+<li><strong>Pass</strong>Tap <b>Pass</b> or hold for power. Tap again in flight for a give-and-go.</li>
+<li><strong>One-timer</strong>Tap <b>Shoot</b> while the puck travels to shoot on contact.</li>
+<li><strong>Defend</strong>Skate close to steal an exposed puck. Tap <b>Switch</b> to change skaters.</li>
+<li><strong>Body check</strong>Tap <b>Bash</b> or hold and release for a harder hit.</li>
+<li><strong>On the move</strong>Slide from <b>Sprint</b> to <b>Shoot</b> or <b>Bash</b> in one movement.</li>
+    </ul>
+    <div class="settings-actions">
+      <button id="howToBackBtn" class="setting-btn primary-action">Back</button>
+    </div>
+  </div>
+</div>
+
+<!-- MATCH_FINISHED Overlay -->
+<div id="finishedOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="finishTitle">
+  <div class="modal compact-card finish-card">
+    <section class="scorePanel">
+     <div id="resultStage"></div>
+     <h2 id="finishTitle">Final whistle</h2>
+     <div id="resultBoard" aria-hidden="true"></div>
+     <div id="finishVenue"></div><p id="finishScore"></p>
+     <div id="cupReport" hidden><div id="cupSummary"></div></div>
+     <div id="earned" hidden></div>
+    <div class="stack-buttons">
+      <button id="viewBracket" class="menu-btn primary-action" hidden>View bracket</button>
+      <button id="finishPlayAgainBtn" class="menu-btn primary-action">Play Again</button>
+      <div class="menu-grid">
+        <button id="finishMainMenuBtn" class="menu-btn">Main Menu</button>
+        <button id="finishExitBtn" class="menu-btn exit-tone">Exit Game</button>
+      </div>
+    </div>
+    </section>
+    <section class="reportPanel">
+     <nav id="reportTabs" aria-label="Match report">
+       <button data-report="honours" hidden>Trophy</button>
+       <button data-report="stats">Match</button>
+       <button data-report="goals">Goals</button>
+       <button data-report="squad">Players</button>
+     </nav>
+     <div id="reportBody" tabindex="0">
+       <div id="honoursPane" hidden>
+         <div id="titleBanner"></div>
+     <div id="cupAward" hidden><canvas id="winnerA" width="164" height="144"></canvas><canvas id="winnerB" width="164" height="144"></canvas>
+       <svg viewBox="0 0 80 68" aria-hidden="true" shape-rendering="crispEdges">
+        <path fill="none" stroke="#ffbf35" stroke-width="5" d="M21 12H8v12h4v5h6v4h12m29-21h13v12h-4v5h-6v4H50"/>
+        <path fill="var(--ribbon)" d="M10 9h7v32l-4-4-3 4zm53 0h7v32l-4-4-3 4z"/>
+        <path fill="#ffaa23" d="M19 6h42v20h-4v8h-6v6h-7v9h10v5H26v-5h10v-9h-7v-6h-6v-8h-4z"/>
+        <path fill="#ffe771" d="M23 6h29v21h-4v7H30v-6h-4V16h-3z"/>
+        <path fill="#fff4ae" d="M16 3h48v6H16zm10 10h4v11h-4z"/>
+        <path fill="#b96a19" d="M38 13h4v6h6v4h-6v6h-4v-6h-6v-4h6z"/>
+        <path fill="#79504a" d="M21 54h38v10H21z"/><path fill="#ffda6a" d="M30 56h20v6H30z"/>
+       </svg>
+     </div>
+
+         <div id="championClub"></div>
+       </div>
+       <div id="goalHistory" hidden></div>
+    <div class="goalie-stats-box" id="matchSummary"><div class="gk-stats-header"><span>MATCH</span><span>PINES</span><span>FOXES</span></div><div id="overview" class="gk-stats-rows"></div></div>
+    <div id="skaterReport"></div><div id="goalieStatsBox" class="goalie-stats-box" aria-label="Goalkeeper match statistics">
+      <div class="gk-stats-header"><span>GOALKEEPERS</span><span>PINES</span><span>FOXES</span></div>
+      <div id="goalieStatsRows" class="gk-stats-rows"></div>
+    </div>
+    <div id="passStatsBox" class="goalie-stats-box pass-stats-box" aria-label="Passing match statistics">
+      <div class="gk-stats-header"><span>PASSING &amp; PLAY</span><span>PINES</span><span>FOXES</span></div>
+      <div id="passStatsRows" class="gk-stats-rows"></div>
+    </div>
+
+     </div>
+    </section>
+  </div>
+</div>
+
+<!-- EXIT_CONFIRMATION Overlay -->
+<div id="exitOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="exitTitle">
+  <div class="modal compact-card">
+    <h2 id="exitTitle">Exit Slapshot Pines?</h2>
+    <p>Leave the frozen pond and close the game?</p>
+    <div class="settings-actions">
+      <button id="exitCancelBtn" class="setting-btn secondary-action">Cancel</button>
+      <button id="exitConfirmBtn" class="setting-btn exit-tone">Yes, Exit</button>
+    </div>
+  </div>
+</div>
+
+<div id="notice" role="status"></div>
+</div>
+
+<!-- Touch Controls (shown only during PLAYING) -->
+<div id="mobileControls" class="mobile-controls">
+  <div id="stickZone" class="joystick-zone">
+    <div id="stickZoneHit" class="joystick-hit" aria-hidden="true"></div>
+    <div id="stick" class="joystick" aria-label="Analogue movement joystick">
+      <div id="stickDirGlow" class="joystick-dir-glow" aria-hidden="true"></div>
+      <div id="knob"></div>
+    </div>
+  </div>
+  <div id="touchActions" class="touch-actions">
+    <div class="action-slot secondary-slot">
+      <svg class="pass-ring" id="passRing" viewBox="0 0 84 84" aria-hidden="true"><circle class="pass-track" cx="42" cy="42" r="39"/><circle class="pass-arc" id="passArc" cx="42" cy="42" r="39" stroke-dasharray="245.04" stroke-dashoffset="245.04"/></svg>
+      <button id="actionSecondary" class="touch secondary mode-switch" aria-label="Switch player">
+        <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path id="secondaryIconPath" d="M7 7h11l-3-3m3 3-3 3M17 17H6l3-3m-3 3 3 3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <strong id="secondaryLabel">SWITCH</strong>
+        <span id="secondarySub">PLAYER</span>
+      </button>
+    </div>
+    <div class="action-slot sprint-slot">
+      <svg class="sprint-ring" id="sprintRing" viewBox="0 0 88 88" aria-hidden="true"><circle class="sprint-track" cx="44" cy="44" r="40"/><circle class="sprint-arc" id="sprintArc" cx="44" cy="44" r="40" stroke-dasharray="251.33" stroke-dashoffset="0"/></svg>
+      <button id="actionSprint" class="touch sprint" aria-label="Hold to sprint">
+        <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4.5 13H11l-1 9 9.5-11H13l0-9z" fill="currentColor"/></svg>
+        <strong id="sprintLabel">SPRINT</strong>
+        <span id="sprintSub">HOLD</span>
+      </button>
+    </div>
+    <div class="action-slot primary-slot">
+      <svg class="charge-ring" id="chargeRing" viewBox="0 0 100 100" aria-hidden="true"><circle class="charge-track" cx="50" cy="50" r="45"/><circle class="charge-arc" id="chargeArc" cx="50" cy="50" r="45" stroke-dasharray="282.74" stroke-dashoffset="282.74"/></svg>
+      <button id="actionPrimary" class="touch primary mode-check" aria-label="Tap to bash, hold to charge body check">
+        <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path id="primaryIconPath" d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z" fill="currentColor"/></svg>
+        <strong id="primaryLabel">BASH</strong>
+        <span id="primarySub">HOLD</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+</section></main>
+<dialog id="restoreBox" aria-labelledby="restoreHeading" aria-describedby="restoreSummary">
+  <h2 id="restoreHeading">Restore your backup?</h2>
+  <p id="restoreSummary"></p>
+  <p>This replaces matching saves and settings on this device. The game will restart.</p>
+  <div><button id="restoreCancel" autofocus>Cancel</button><button id="restoreApply">Restore</button></div>
+</dialog>
+<script src="storage4.js"></script><script src="config.js"></script><script src="audio.js"></script><script src="living.js"></script><script src="goalie.js"></script><script src="passing.js"></script><script src="ai.js"></script><script src="league.js"></script><script src="cup.js"></script><script src="locker.js"></script><script src="season.js"></script><script src="squad.js"></script><script src="renderer.js"></script><script src="qa.js"></script><script src="game.js"></script><script src="v4.js"></script><script src="v42.js"></script><script src="v43.js"></script><script src="v44.js"></script></body></html>

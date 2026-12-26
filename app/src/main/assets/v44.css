@@ -1,0 +1,401 @@
+/* Slapshot Pines Next 4.4 Styles — Tactics, Records, Mutators, Accessibility & Touch Comfort */
+
+/* Live Tactics & Quick-Swap Footer */
+.v44-tactic-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 6px 0 8px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: rgba(10, 31, 43, 0.9);
+  border: 1px solid #35677b;
+}
+
+.v44-tactic-group {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.v44-tactic-label {
+  font-size: 11px;
+  font-weight: 800;
+  color: #b7dfe8;
+  letter-spacing: 0.4px;
+  margin-right: 2px;
+}
+
+.v44-seg-btn {
+  min-height: 44px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1.5px solid #3e7488;
+  background: #123647;
+  color: #d6eef5;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.v44-seg-btn[aria-pressed="true"] {
+  background: #2374ab;
+  border-color: #7ee8ff;
+  color: #ffffff;
+}
+
+.v44-rules-btn {
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1.5px solid #52ead3;
+  background: #11434f;
+  color: #e6fffb;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.v44-rules-btn.has-mutators {
+  background: #513818;
+  border-color: #ffe36a;
+  color: #fff2b2;
+}
+
+/* Pause Tactics Strip */
+.v44-pause-tactics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  width: 100%;
+}
+
+.v44-pause-tactics .v44-seg-btn {
+  min-height: 44px;
+  font-size: 11px;
+  padding: 6px 4px;
+  text-align: center;
+}
+
+.v44-pause-mutator-note {
+  font-size: 11px;
+  font-weight: 800;
+  color: #ffe36a;
+  text-align: center;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: rgba(58, 39, 14, 0.85);
+  border: 1px solid #d4a644;
+}
+
+/* Live HUD Non-Balanced Tactic Badge */
+#v44TacticBadge {
+  position: absolute;
+  top: max(54px, calc(env(safe-area-inset-top) + 48px));
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(9, 28, 39, 0.86);
+  border: 1.5px solid #66d2e8;
+  color: #dcf8ff;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.7px;
+  pointer-events: none;
+  z-index: 4;
+  display: none;
+}
+
+body.state-playing #v44TacticBadge.show {
+  display: inline-block;
+}
+
+/* Squads Freshness & 1-Tap Swap */
+.v44-fresh {
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 800;
+  color: #7bf7b5;
+  margin-left: 4px;
+}
+
+.v44-fresh-swap-btn {
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1.5px solid #6cf7b2;
+  background: #14543c;
+  color: #e9fff4;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* Pre-match Stakes & Mutator Chips */
+.v44-ribbon-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.v44-tag-chip {
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+  background: rgba(16, 48, 63, 0.92);
+  border: 1px solid #66d2e8;
+  color: #e3f9ff;
+}
+
+.v44-tag-chip.gold {
+  background: rgba(62, 43, 14, 0.92);
+  border-color: #ffe36a;
+  color: #fff1b8;
+}
+
+/* Frozen League Stakes & Records Access */
+.v44-league-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 8px 0 4px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(12, 37, 50, 0.92);
+  border: 1px solid #35677b;
+}
+
+.v44-league-stakes {
+  font-size: 12px;
+  font-weight: 800;
+  color: #ffe36a;
+}
+
+.v44-open-records-btn {
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1.5px solid #66d2e8;
+  background: #17465c;
+  color: #ffffff;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+/* Mutators & Records Modals (scrollable & touch-pan friendly) */
+#v44MutatorModal .modal,
+#v44RecordsModal .modal {
+  max-height: 86dvh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+}
+
+.v44-mutator-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 8px;
+  margin: 10px 0 12px;
+  touch-action: pan-y;
+}
+
+.v44-mutator-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  min-height: 54px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1.5px solid #366a7f;
+  background: #0f2f3e;
+  color: #d7eff5;
+  text-align: left;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.v44-mutator-card[aria-pressed="true"] {
+  background: #423115;
+  border-color: #ffe36a;
+  color: #fff6cf;
+}
+
+.v44-mutator-card strong {
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.v44-mutator-card small {
+  font-size: 11px;
+  opacity: 0.88;
+}
+
+.v44-record-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+  margin: 8px 0 12px;
+}
+
+.v44-record-card {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #0d2b39;
+  border: 1px solid #336275;
+}
+
+.v44-record-card small {
+  display: block;
+  font-size: 10px;
+  color: #9ec8d4;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.v44-record-card strong {
+  display: block;
+  font-size: 16px;
+  color: #ffe36a;
+  margin: 2px 0;
+}
+
+.v44-record-card span {
+  font-size: 11px;
+  color: #dff4f9;
+}
+
+.v44-leader-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+
+.v44-leader-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: #0f2f3f;
+  margin-bottom: 5px;
+  font-size: 12px;
+  color: #dff4f9;
+}
+
+.v44-leader-row b {
+  color: #7ee8ff;
+}
+
+.v44-record-banner {
+  margin: 6px 0 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(65, 44, 13, 0.94);
+  border: 1.5px solid #ffe36a;
+  color: #fff3bd;
+  font-size: 12px;
+  font-weight: 800;
+  text-align: center;
+}
+
+/* 2-Tap Leave Confirmation Highlight */
+#pauseMainMenuBtn.v44-confirm-leave {
+  background: #872620 !important;
+  border-color: #ff9c8f !important;
+  color: #ffffff !important;
+}
+
+/* Accessibility: High-Legibility HUD Mode */
+body.v44-high-legibility .scoreboard {
+  background: #071923f2;
+  border: 2px solid #96ebff;
+  box-shadow: none;
+}
+
+body.v44-high-legibility #clock,
+body.v44-high-legibility .score-row {
+  color: #ffffff;
+  text-shadow: 0 1px 0 #000000;
+}
+
+body.v44-high-legibility #notice {
+  background: #071923f5;
+  border: 2px solid #ffe36a;
+  color: #ffffff;
+  text-shadow: 0 1px 0 #000000;
+}
+
+body.v44-high-legibility .touch {
+  border-width: 3px;
+  box-shadow: 0 4px #041017;
+}
+
+body.v44-high-legibility .touch strong {
+  font-size: 12px;
+  text-shadow: 0 1px 0 #00000088;
+}
+
+body.v44-high-legibility .touch span {
+  font-size: 8px;
+  opacity: 1;
+}
+
+body.v44-high-legibility #v44TacticBadge {
+  background: #061822f5;
+  border-color: #ffffff;
+  color: #ffffff;
+  font-size: 10px;
+}
+
+/* Touch Comfort: Wide Button Spacing (when not overridden by customPad) */
+body.v44-wide-buttons .touch-actions:not(.customPad) .secondary-slot {
+  right: 52px;
+  bottom: 114px;
+}
+
+body.v44-wide-buttons .touch-actions:not(.customPad) .sprint-slot {
+  right: 122px;
+  bottom: 12px;
+}
+
+body.left-handed.v44-wide-buttons .touch-actions:not(.customPad) .secondary-slot {
+  right: auto;
+  left: 52px;
+}
+
+body.left-handed.v44-wide-buttons .touch-actions:not(.customPad) .sprint-slot {
+  right: auto;
+  left: 122px;
+}
+
+body.v44-wide-buttons .touch::after {
+  inset: -10px;
+}
+
+/* Battery Saver guarantees zero backdrop blur */
+body.v43-low-perf #v44MutatorModal,
+body.v43-low-perf #v44RecordsModal {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}

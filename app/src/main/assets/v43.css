@@ -1,0 +1,315 @@
+/* Slapshot Pines Next 4.3+ — Feature Expansion Styles (strictly matching 3.16.2 palette & 48dp touch targets) */
+
+/* --- Highlight Replay Broadcast Bar --- */
+#v43ReplayBar {
+  position: absolute;
+  left: 50%;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 44;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 14px;
+  background: rgba(9, 25, 39, 0.92);
+  border: 1px solid rgba(82, 234, 211, 0.42);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  max-width: calc(100% - 20px);
+  flex-wrap: nowrap;
+}
+#v43ReplayBar.hidden { display: none !important; }
+#v43ReplayBar button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(168, 224, 236, 0.28);
+  background: rgba(20, 48, 69, 0.9);
+  color: #e8f7fb;
+  font: 700 12px/1 system-ui, -apple-system, sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+}
+#v43ReplayBar button:active { transform: scale(0.95); }
+#v43ReplayBar button[aria-pressed="true"] {
+  background: #52ead3;
+  color: #06212e;
+  border-color: #bafaff;
+}
+#v43ReplayBar button.v43-exit {
+  background: rgba(166, 54, 62, 0.88);
+  border-color: rgba(255, 160, 168, 0.45);
+  color: #fff;
+}
+#v43ReplayMeta {
+  color: #b7d7dc;
+  font: 700 11px/1 system-ui, -apple-system, sans-serif;
+  padding: 0 4px;
+  white-space: nowrap;
+}
+@media (max-width: 560px) {
+  #v43ReplayBar { gap: 4px; padding: 5px 6px; }
+  #v43ReplayBar button { min-width: 40px; min-height: 42px; padding: 0 7px; font-size: 11px; }
+  #v43ReplayMeta { display: none; }
+}
+
+/* --- Locker Kit Presets --- */
+#v43PresetBar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(168, 224, 236, 0.16);
+}
+.v43-preset-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 4px 10px;
+  border-radius: 10px;
+  background: rgba(14, 38, 56, 0.88);
+  border: 1px solid rgba(168, 224, 236, 0.25);
+  color: #e6f6fa;
+  font: 600 11px/1 system-ui, -apple-system, sans-serif;
+  cursor: pointer;
+}
+.v43-preset-chip:active { transform: scale(0.96); }
+.v43-preset-chip.saved { border-color: rgba(82, 234, 211, 0.55); }
+.v43-dots { display: inline-flex; gap: 3px; }
+.v43-dots i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.45);
+}
+.v43-preset-save {
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  background: rgba(82, 234, 211, 0.18);
+  border: 1px solid rgba(82, 234, 211, 0.5);
+  color: #bafaff;
+  font: 700 11px/1 system-ui, -apple-system, sans-serif;
+  cursor: pointer;
+}
+
+/* --- Squads Player Profile Extras --- */
+#v43SquadProfile {
+  width: 100%;
+  margin-top: 6px;
+  padding: 6px 8px;
+  border-radius: 9px;
+  background: rgba(10, 29, 44, 0.85);
+  border: 1px solid rgba(168, 224, 236, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  box-sizing: border-box;
+}
+.v43-prof-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font: 600 11px/1.2 system-ui, -apple-system, sans-serif;
+  color: #cfeaf0;
+}
+.v43-xp-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 4px;
+  background: rgba(255,255,255,0.12);
+  overflow: hidden;
+}
+.v43-xp-fill {
+  height: 100%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #52ead3, #ffe653);
+}
+.v43-cap-btn {
+  min-height: 40px;
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 228, 120, 0.38);
+  background: rgba(255, 212, 83, 0.12);
+  color: #ffe88a;
+  font: 700 11px/1 system-ui, -apple-system, sans-serif;
+  cursor: pointer;
+}
+.v43-cap-btn[aria-pressed="true"] {
+  background: #ffd453;
+  color: #142230;
+  border-color: #fff6c2;
+}
+
+/* --- Shot Speed Radar Pill --- */
+#v43RadarPill {
+  position: absolute;
+  top: 62px;
+  right: 12px;
+  z-index: 36;
+  padding: 5px 10px;
+  border-radius: 10px;
+  background: rgba(9, 25, 39, 0.88);
+  border: 1px solid rgba(255, 218, 92, 0.65);
+  color: #ffe88a;
+  font: 800 12px/1 system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+#v43RadarPill.show { opacity: 1; transform: translateY(0); }
+
+/* --- Advanced Box Score --- */
+#v43AdvStats {
+  margin-top: 8px;
+}
+
+/* --- Frozen League Depth (Crown, Pts Behind, Camp, Recaps) --- */
+.v43-crown { color: #ffd453; margin-right: 4px; font-weight: 800; }
+.v43-gb { color: #8fb4bf; font-size: 10px; margin-left: 4px; font-weight: 600; }
+.v43-camp-box {
+  margin-top: 12px;
+  padding: 10px;
+  border-radius: 10px;
+  background: rgba(12, 34, 52, 0.85);
+  border: 1px solid rgba(82, 234, 211, 0.28);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.v43-camp-box h3 { margin: 0; font-size: 13px; color: #bafaff; }
+.v43-camp-box p { margin: 0; font-size: 11px; color: #b7d7dc; }
+.v43-camp-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.v43-camp-row select {
+  flex: 1 1 130px;
+  min-height: 44px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: #0c2233;
+  color: #eaf7fb;
+  border: 1px solid rgba(168, 224, 236, 0.3);
+}
+.v43-camp-row button {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 8px;
+  background: #52ead3;
+  color: #06212e;
+  border: none;
+  font: 700 12px/1 system-ui, -apple-system, sans-serif;
+  cursor: pointer;
+}
+.v43-recap-list { display: flex; flex-direction: column; gap: 5px; }
+.v43-recap-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  background: rgba(255,255,255,0.05);
+  font-size: 11px;
+  color: #d8eef3;
+}
+
+/* --- Gauntlet & Sniper Modals --- */
+.v43-gauntlet-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 10px 0;
+}
+.v43-g-step {
+  padding: 10px 8px;
+  border-radius: 10px;
+  background: rgba(11, 31, 46, 0.85);
+  border: 1px solid rgba(168, 224, 236, 0.25);
+  text-align: center;
+  font-size: 11px;
+  color: #cfeaf0;
+}
+.v43-g-step.won { border-color: #52ead3; background: rgba(82, 234, 211, 0.16); color: #eafffa; }
+.v43-g-step.current { border-color: #ffd453; box-shadow: 0 0 0 1px rgba(255, 212, 83, 0.35); }
+.v43-g-step b { display: block; font-size: 12px; margin-bottom: 3px; }
+.v43-stats-strip {
+  display: flex;
+  justify-content: space-around;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 10px;
+  background: rgba(10, 26, 40, 0.72);
+  margin: 8px 0;
+  font-size: 11px;
+  color: #b7d7dc;
+}
+.v43-stats-strip b { display: block; color: #fff; font-size: 15px; }
+
+#v43GauntletModal .modal,
+#v43SniperModal .modal,
+#v4ClassicModal .modal,
+#v4ShootoutModal .modal {
+  max-height: 90dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+#v43SniperCanvas {
+  width: auto;
+  max-width: 100%;
+  max-height: 44dvh;
+  aspect-ratio: 16 / 9;
+  display: block;
+  margin: 6px auto;
+  border-radius: 12px;
+  border: 1px solid rgba(82, 234, 211, 0.4);
+  background: #0d2738;
+  touch-action: manipulation;
+  cursor: crosshair;
+}
+.v43-sniper-hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 520px;
+  margin: 0 auto 4px;
+  font: 700 13px/1 system-ui, -apple-system, sans-serif;
+  color: #eaf7fb;
+}
+
+/* --- Battery Saver / Older Android Phone Compositor Optimizations --- */
+body.v43-low-perf .overlay,
+body.v43-low-perf .menu-backdrop,
+body.v43-low-perf .v4-toast {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+body.v43-low-perf .overlay {
+  background: rgba(8, 23, 33, 0.88);
+}
+body.v43-low-perf .touch,
+body.v43-low-perf .joystick,
+body.v43-low-perf .hud-icon,
+body.v43-low-perf .scoreboard,
+body.v43-low-perf .modal,
+body.v43-low-perf .main-menu-card {
+  box-shadow: none !important;
+  transition: none !important;
+}
+body.v43-low-perf .stage canvas {
+  will-change: auto;
+}
+
+
+#v43ReplayBar {padding-top:25px}
+#v43ReplayBar #v43Seek {position:absolute;top:0;left:3%;width:94%;height:26px;margin:0;accent-color:#52ead3;touch-action:none;cursor:pointer}
+body.watchingHighlight #traceBtn {bottom:auto;top:4%;right:3%;z-index:46;padding:10px 12px}
+@media(max-height:400px){#v43ReplayBar{bottom:5px;padding-bottom:4px}#v43ReplayBar button{min-height:38px}}
+body.watchingHighlight #topHud .hud-icon {visibility:hidden}

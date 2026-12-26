@@ -1,0 +1,274 @@
+/* Slapshot Pines 4.2 — strictly native 3.16.2 frosted pond aesthetic */
+
+/* Subtle Momentum Surge & Fatigue Shift Hint floating HUD pills */
+#v42SurgePill {
+  position: absolute;
+  top: calc(max(8px, env(safe-area-inset-top)) + 86px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  pointer-events: none;
+  opacity: 0;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #142e3ce6;
+  border: 1.5px solid #ffe653cc;
+  color: #fff6ad;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: opacity 0.2s ease;
+}
+#v42SurgePill.show { opacity: 1; }
+
+#v42FatigueBtn {
+  position: absolute;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 8;
+  display: none;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #102a38e8;
+  border: 1.5px solid #f79460cc;
+  color: #ffe2cf;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+}
+#v42FatigueBtn.show { display: inline-flex; }
+#v42FatigueBtn:active { transform: translateX(-50%) scale(0.96); }
+
+/* Match Results MVP & newly unlocked milestone strip */
+.v42-mvp-card {
+  margin: 8px 0;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: #0c2330dd;
+  border: 1.5px solid #ffe65388;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: #e9f6f5;
+}
+.v42-mvp-card strong {
+  color: #ffe653;
+  font-size: 12px;
+  display: block;
+}
+.v42-mvp-card small {
+  color: #b7d7dc;
+  font-size: 11px;
+}
+.v42-new-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 6px;
+}
+.v42-badge-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #173d4ee8;
+  border: 1px solid #52ead3aa;
+  color: #d8fff9;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+}
+.v42-badge-chip.gold {
+  border-color: #ffe653cc;
+  color: #fff6ad;
+}
+.v42-badge-chip.locked {
+  opacity: 0.48;
+  border-color: #6a96a355;
+  color: #9bbdc5;
+}
+
+/* All-Star Pond Showdown draft modal */
+#v42AllStarModal .modal {
+  max-width: 500px;
+  width: 94%;
+  max-height: 88vh;
+  overflow-y: auto;
+}
+.v42-as-picks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 8px 0;
+}
+.v42-as-slot {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #0d2635dd;
+  border: 1.5px solid #52ead388;
+  text-align: center;
+  font-size: 12px;
+  color: #e9f6f5;
+}
+.v42-as-slot small {
+  display: block;
+  font-size: 10px;
+  color: #8ebac5;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.v42-as-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5px;
+  max-height: 210px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+  margin: 8px 0;
+  padding-right: 2px;
+}
+.v42-as-player {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  padding: 7px 9px;
+  min-height: 48px;
+  border-radius: 10px;
+  background: #0d2433d8;
+  border: 1px solid #6a96a355;
+  color: #e9f6f5;
+  font-size: 11px;
+  text-align: left;
+  touch-action: pan-y;
+}
+.v42-as-player[aria-pressed="true"] {
+  background: #174454eb;
+  border-color: #52ead3;
+  box-shadow: 0 0 8px #52ead344;
+}
+.v42-as-player small {
+  font-size: 10px;
+  color: #9ec3cb;
+}
+
+/* Career Leaderboard & Milestones cards */
+.v42-career-card {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #0c2330d4;
+  border: 1px solid #6a96a366;
+}
+.v42-career-card h4 {
+  margin: 0 0 6px;
+  font-size: 11px;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: #ffe653;
+  display: flex;
+  justify-content: space-between;
+}
+.v42-lb-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 8px;
+  margin-bottom: 4px;
+  border-radius: 8px;
+  background: #143344a6;
+  font-size: 11px;
+  color: #d9f0f2;
+}
+.v42-lb-row b { color: #52ead3; }
+.v42-mini-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.v42-mini-stats div {
+  padding: 6px;
+  border-radius: 8px;
+  background: #102a38cc;
+  border: 1px solid #6a96a344;
+  text-align: center;
+  font-size: 10px;
+  color: #a9ccd3;
+}
+.v42-mini-stats strong {
+  display: block;
+  font-size: 15px;
+  color: #e9f6f5;
+}
+
+/* More Modes compact modal hub (keeps Main Menu clean & scrollable on short landscape screens) */
+#v42MoreModesModal .modal {
+  max-width: 460px;
+  width: 92%;
+  max-height: 88dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+#v42MoreModesModal .modal h2,
+#v42MoreModesModal .settings-actions {
+  flex: none;
+}
+.v42-modes-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 8px 0 10px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+  padding-right: 4px;
+}
+.v42-mode-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  min-height: 52px;
+  flex-shrink: 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #0d2635e6;
+  border: 1.5px solid #6a96a377;
+  color: #e9f6f5;
+  text-align: left;
+  touch-action: pan-y;
+}
+.v42-mode-card strong {
+  font-size: 14px;
+  font-weight: 800;
+  color: #e9f6f5;
+}
+.v42-mode-card small {
+  font-size: 11px;
+  color: #9ec3cb;
+}
+.v42-mode-card.accent {
+  border-color: #52ead3aa;
+  background: #133647eb;
+}
+.v42-mode-card:active {
+  transform: scale(0.98);
+}

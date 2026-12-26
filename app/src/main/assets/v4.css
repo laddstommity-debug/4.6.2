@@ -1,0 +1,438 @@
+/* Slapshot Pines 4.0 visual & HUD polish strictly inside the 3.16.2 spruce/frost aesthetic */
+
+/* Live status toast for save migration, backups, and controller detection */
+.v4-toast {
+  position: fixed;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0;
+  padding: 10px 18px;
+  border-radius: 14px;
+  background: #0d2430eb;
+  border: 1.5px solid #52ead3aa;
+  color: #e9f6f5;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  box-shadow: 0 8px 24px #04101888;
+  backdrop-filter: blur(6px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.v4-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+.v4-toast.err {
+  border-color: #f79460dd;
+  color: #ffe3d3;
+}
+
+/* Subtle venue accent ring glow on scoreboard during active match */
+body.state-playing .scoreboard {
+  border-color: var(--v4-venue-accent, #6a96a3aa) !important;
+  box-shadow: 0 6px 20px #06141d99, 0 0 18px color-mix(in srgb, var(--v4-venue-accent, #52ead3) 26%, transparent) !important;
+}
+
+/* Live compact event ticker below scoreboard (goal, post, save, big hit) */
+#v4Ticker {
+  position: absolute;
+  top: calc(max(8px, env(safe-area-inset-top)) + 58px);
+  left: 50%;
+  transform: translateX(-50%) scale(0.96);
+  z-index: 6;
+  pointer-events: none;
+  opacity: 0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #0b1f2be0;
+  border: 1px solid #6a96a399;
+  color: #e9f6f5;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+#v4Ticker.show {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+#v4Ticker.tone-goal { border-color: #ffe653dd; color: #fff3a1; }
+#v4Ticker.tone-save { border-color: #52ead3cc; color: #c7fff6; }
+#v4Ticker.tone-hit  { border-color: #f79460cc; color: #ffd9c4; }
+
+/* Shot-tier segmented label pill above primary button while charging */
+#v4TierPill {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #0c222fe8;
+  border: 1px solid #6a96a3aa;
+  color: #e9f6f5;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.8px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+#v4TierPill.show { opacity: 1; }
+#v4TierPill.t1 { border-color: #67e9ffcc; color: #c9f7ff; }
+#v4TierPill.t2 { border-color: #52ead3dd; color: #c2fff5; }
+#v4TierPill.t3 { border-color: #ffe653ee; color: #fff6ad; box-shadow: 0 0 12px #ffe65355; }
+
+/* Softly hide touch controls while a physical Bluetooth gamepad is active */
+body.v4-gamepad-active .mobile-controls {
+  opacity: 0.18;
+  transition: opacity 0.25s ease;
+}
+.v4-pad-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #143647e0;
+  border: 1px solid #52ead388;
+  color: #c8fff6;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+/* Backup export/import strip inside Settings */
+.v4-backup-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #0d2633c9;
+  border: 1px solid #6a96a366;
+}
+.v4-backup-bar small {
+  font-size: 11px;
+  color: #b7d7dc;
+}
+.v4-backup-btns {
+  display: flex;
+  gap: 8px;
+}
+.v4-backup-btns button {
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 800;
+  background: #194052;
+  border: 1px solid #6a96a388;
+  color: #e9f6f5;
+}
+.v4-backup-btns button:active {
+  transform: scale(0.96);
+}
+.v4-backup-btns button.primary {
+  background: #236c77;
+  border-color: #52ead3aa;
+}
+
+/* Match Highlight Reel list inside Match Results */
+#v4Highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 155px;
+  overflow-y: auto;
+  padding: 4px 0;
+}
+.v4-hl-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #0e2736d8;
+  border: 1px solid #6a96a366;
+}
+.v4-hl-row span {
+  font-size: 12px;
+  color: #e9f6f5;
+}
+.v4-hl-row button {
+  min-height: 36px;
+  padding: 4px 12px;
+  border-radius: 8px;
+  background: #236c77;
+  border: 1px solid #52ead399;
+  color: #e9f6f5;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* Shootout Duel overlay panel */
+#v4ShootoutModal .modal {
+  max-width: 440px;
+  width: 92%;
+}
+.v4-so-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 8px 0;
+}
+.v4-so-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #173545;
+  border: 1.5px solid #6a96a399;
+}
+.v4-so-dot.goal { background: #52ead3; border-color: #c2fff5; }
+.v4-so-dot.miss { background: #f79460; border-color: #ffd7c2; }
+.v4-so-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 10px 0;
+}
+.v4-so-stats div {
+  padding: 8px;
+  border-radius: 10px;
+  background: #0c222fc9;
+  border: 1px solid #6a96a355;
+  text-align: center;
+  font-size: 11px;
+  color: #b9d7dc;
+}
+.v4-so-stats strong {
+  display: block;
+  font-size: 18px;
+  color: #e9f6f5;
+}
+
+/* Dynasty timeline card inside Frozen League Awards */
+.v4-dynasty {
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 12px;
+  background: #0c2330d4;
+  border: 1px solid #6a96a377;
+}
+.v4-dynasty h4 {
+  margin: 0 0 6px;
+  font-size: 12px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #ffd453;
+}
+.v4-dynasty-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+  color: #d6ecef;
+}
+.v4-dynasty-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: #143344aa;
+}
+
+/* --- Slapshot Pines 4.1 Polish: Pond Classic, Rival H2H, Controller Calibration --- */
+
+#v4Ticker.tone-post { border-color: #ffe873ee; color: #fff6b8; }
+
+/* Pond Classic 4-team single-night knockout modal */
+#v4ClassicModal .modal {
+  max-width: 520px;
+  width: 94%;
+}
+.v4-classic-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin: 8px 0;
+}
+.v4-classic-club {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 4px;
+  min-height: 54px;
+  border-radius: 10px;
+  background: #0d2533d8;
+  border: 1.5px solid #6a96a355;
+  color: #e9f6f5;
+  font-size: 11px;
+  font-weight: 800;
+}
+.v4-classic-club[aria-pressed="true"] {
+  border-color: #52ead3;
+  background: #174454e8;
+  box-shadow: 0 0 10px #52ead344;
+}
+.v4-classic-club svg {
+  width: 18px;
+  height: 20px;
+}
+.v4-classic-bracket {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 8px 0;
+}
+.v4-classic-col strong {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: #8ebac5;
+  margin-bottom: 6px;
+}
+.v4-classic-tie {
+  padding: 6px 8px;
+  margin-bottom: 6px;
+  border-radius: 10px;
+  background: #0c222fd9;
+  border: 1px solid #6a96a355;
+  font-size: 12px;
+  color: #e9f6f5;
+}
+.v4-classic-tie.mine {
+  border-color: #52ead3aa;
+}
+.v4-classic-tie div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 2px 0;
+}
+.v4-classic-tie .win { color: #ffe653; font-weight: 800; }
+
+/* Career Head-to-Head Rival Records & Win Streaks */
+.v4-h2h-card {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #0c2330d4;
+  border: 1px solid #6a96a366;
+}
+.v4-h2h-card h4 {
+  margin: 0 0 6px;
+  font-size: 11px;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: #52ead3;
+  display: flex;
+  justify-content: space-between;
+}
+.v4-h2h-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5px;
+}
+.v4-h2h-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: #143344a6;
+  font-size: 11px;
+  color: #d9f0f2;
+}
+.v4-h2h-row b {
+  color: #ffe653;
+  font-size: 11px;
+}
+
+/* Controller Calibration & Remap panel inside Settings */
+.v4-pad-panel {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #0c222fd6;
+  border: 1px solid #6a96a366;
+}
+.v4-pad-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  color: #e9f6f5;
+  font-weight: 800;
+}
+.v4-pad-test {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 6px;
+}
+.v4-pad-stick {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #133140;
+  border: 1.5px solid #6a96a399;
+  flex-shrink: 0;
+}
+.v4-pad-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: #52ead3;
+  transition: transform 0.04s linear;
+}
+.v4-pad-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  flex: 1;
+}
+.v4-pad-pill {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #143242;
+  border: 1px solid #6a96a366;
+  font-size: 10px;
+  font-weight: 800;
+  color: #a9ccd3;
+}
+.v4-pad-pill.on {
+  background: #236c77;
+  border-color: #52ead3;
+  color: #fff6b8;
+}
+
+#restoreBox { margin:auto; width:min(390px,90vw); max-height:92vh; overflow:auto; padding:18px; background:#102b37; color:#f2fcff; border:2px solid #52ead3; border-radius:18px; text-align:left; font:600 15px/1.35 system-ui; }
+#restoreBox::backdrop { background:#03141eda }
+#restoreBox h2 { margin:0; font-size:22px }
+#restoreBox p { margin:10px 0 }
+#restoreSummary { color:#73efdb }
+#restoreBox div { display:flex; gap:12px }
+#restoreBox button { flex:1; min-height:46px; border:1px solid #96b7c8; border-radius:12px; font:bold 16px system-ui; color:white; background:#204658 }
+#restoreBox #restoreApply { color:#102b37; background:#52ead3 }
